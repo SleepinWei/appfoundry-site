@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15273a">
+  <meta name="description" content="AppFoundry 是一条用 Codex 生成 Web 和原生移动应用的流水线，将产品规格、并行实现、端到端测试和独立验收串在一起。">
+  <title>AppFoundry · 应用生成流水线</title>
+  <link rel="canonical" href="https://sleepinwei.github.io/appfoundry-site/">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="./" aria-label="AppFoundry 主页"><span class="mark" aria-hidden="true"></span>AppFoundry</a>
+      <nav aria-label="站内导航">
+        <a href="#workflow">工作流程</a>
+        <a href="#start">本机运行</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="frame hero-layout">
+        <div class="hero-copy">
+          <h1>从产品想法，<br>到可验收的应用。</h1>
+          <p>AppFoundry 用 Codex 把需求澄清、设计、实现和验证串成一条流水线，生成 Web 和原生移动端应用。</p>
+          <div class="actions">
+            <a class="primary" href="#start">开始使用</a>
+            <a class="secondary" href="https://github.com/SleepinWei/appfoundry">源码仓库 <small>需访问权限</small></a>
+          </div>
+        </div>
+        <figure class="flow" aria-labelledby="flow-caption">
+          <figcaption id="flow-caption">一次生成运行</figcaption>
+          <ol class="flow-track">
+            <li class="flow-node"><span>冻结规格</span><small>页面原型 · 接口 · 验收标准</small></li>
+            <li class="parallel"><span class="visually-hidden">并行实现</span><div class="flow-node lane">前端工作树</div><div class="flow-node lane">后端工作树</div></li>
+            <li class="flow-node verification"><span>联调与独立验收</span><small>构建 · 端到端测试 · 证据核对</small></li>
+            <li class="outcomes">
+              <div class="outcome"><span>有阻断项</span><strong>修复并复验</strong></div>
+              <div class="outcome passed"><span>通过</span><strong>交付 Git 提交</strong></div>
+            </li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="frame section" id="workflow" aria-labelledby="workflow-heading">
+      <div class="section-head">
+        <h2 id="workflow-heading">先定验收，再跑实现</h2>
+        <p>工作器会在需要产品决策时暂停。你提交回答后，流水线从当前阶段继续。</p>
+      </div>
+      <ol class="workflow">
+        <li>
+          <h3>冻结需求、设计和接口</h3>
+          <p>澄清受众、用户故事和边界情况，根据使用场景选择视觉与动效方向，再生成设计系统、逐页原型、OpenAPI 和可核对的验收标准。规格在编码前冻结。</p>
+        </li>
+        <li>
+          <h3>并行实现并联调</h3>
+          <p>前后端从同一个 Git 检查点出发，在独立工作树实现并合并。增量运行读取已有项目的规范，更新受影响的页面和流程。</p>
+        </li>
+        <li>
+          <h3>核对证据，直到可以交付</h3>
+          <p>工作器运行构建、类型检查与 E2E。独立的只读 Codex 会话核对实际断言，阻断项交给修复阶段重新验证。通过后保留 Git 提交和部署说明。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="setup" id="start" aria-labelledby="start-heading">
+      <div class="frame section setup-inner">
+        <div class="section-head">
+          <h2 id="start-heading">在本机开始</h2>
+          <p>取得私有仓库的访问权限并克隆后，使用 Node.js 22.13+、Git 和已登录的 Codex CLI 运行。</p>
+        </div>
+        <div class="setup-steps">
+          <section aria-labelledby="console-heading">
+            <h3 id="console-heading">启动控制台</h3>
+            <div class="terminal">
+              <pre aria-label="启动控制台的命令"><code id="console-command">npm ci
+npm run browser:install
+APPFOUNDRY_CODEX_NETWORK=1 npm start</code></pre>
+              <div class="terminal-actions" hidden>
+                <button type="button" data-copy="console-command" aria-label="复制启动控制台命令">复制命令</button>
+              </div>
+            </div>
+            <p>在工作器所在的电脑打开 <a href="http://127.0.0.1:3847/">本机控制台</a>，新建运行或载入已有项目。</p>
+          </section>
+          <section aria-labelledby="mcp-heading">
+            <h3 id="mcp-heading">接入 Codex</h3>
+            <div class="terminal">
+              <pre aria-label="注册 MCP 的命令"><code id="mcp-command">codex mcp add appfoundry \
+  --env APPFOUNDRY_CODEX_NETWORK=1 \
+  -- "$(command -v node)" "$PWD/bin/mcp.mjs"</code></pre>
+              <div class="terminal-actions" hidden>
+                <button type="button" data-copy="mcp-command" aria-label="复制注册 MCP 命令">复制命令</button>
+              </div>
+            </div>
+            <p>在仓库根目录注册后，打开新的 Codex 聊天，用 <code>appfoundry_start</code> 发起运行。Codex 可以带回待回答的问题和运行状态。</p>
+          </section>
+        </div>
+        <p id="copy-status" class="visually-hidden" role="status"></p>
+        <p class="scope">本页由 GitHub Pages 托管。应用生成和验证在本机或已配置的工作器执行。原生 E2E 需要相应的设备或模拟器环境。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <span>AppFoundry · <a href="./LICENSE">Apache-2.0</a></span>
+    <a href="https://github.com/SleepinWei/appfoundry">GitHub 源码仓库 <small>需访问权限</small></a>
+  </footer>
+</body>
+</html>
